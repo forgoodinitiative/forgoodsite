@@ -5,14 +5,20 @@
  */
 import type { Tone } from "@/components/types";
 
-export const CONTACT_EMAIL = "forgoodsfu@gmail.com";
+// The production address, used for canonical links, the sitemap and link previews.
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://forgoodinitiative.org";
+export const GITHUB_URL = "https://github.com/forgoodinitiative";
+export const CONTACT_EMAIL = "forgoodinitiative@gmail.com";
 export const PARTNER_HREF = `mailto:${CONTACT_EMAIL}?subject=Partnering%20with%20Project%20For%20Good`;
 export const JOIN_HREF = `mailto:${CONTACT_EMAIL}?subject=Joining%20Project%20For%20Good`;
 
 export const site = {
   name: "Project For Good",
+  // Shown in the browser tab and as the headline in search results. Keep it under 60 characters.
+  title: "Project For Good | Free websites for Vancouver non-profits",
+  // Shown under the headline in search results and link previews. Keep it under 160 characters.
   description:
-    "A team of SFU software engineers building websites and web apps for local non-profits and small businesses, free of charge.",
+    "A team of SFU software engineers building websites and web apps for Metro Vancouver non-profits and small businesses, free of charge.",
 };
 
 export const nav = [
@@ -108,7 +114,7 @@ export const projects: { tone: Tone; title: string; client: string; service: str
     sector: "Childcare",
     image: "/projects/littlepapillon.jpg",
     imageAlt: "The Little Papillon home page: butterfly logo, navigation and a photo slideshow under the heading Licensed childcare in Coquitlam",
-    // Add href: "https://www.littlepapillon.ca" once the new site is live.
+    href: "https://littlepapillon.ca",
   },
   {
     tone: "harbour",
@@ -146,7 +152,7 @@ export const footer = {
     { title: "Work", links: [{ label: "Projects", href: "#projects" }, { label: "Process", href: "#process" }, { label: "FAQ", href: "#faq" }] },
     { title: "Get involved", links: [{ label: "Partner with us", href: PARTNER_HREF }, { label: "Join the team", href: JOIN_HREF }, { label: "Sponsor us", href: `mailto:${CONTACT_EMAIL}?subject=Sponsorship` }] },
     // Add Instagram / LinkedIn here once the accounts exist.
-    { title: "Connect", links: [{ label: "Email", href: `mailto:${CONTACT_EMAIL}` }, { label: "GitHub", href: "https://github.com/forgoodsfu" }] },
+    { title: "Connect", links: [{ label: "Email", href: `mailto:${CONTACT_EMAIL}` }, { label: "GitHub", href: GITHUB_URL }] },
   ],
   legal: `© ${new Date().getFullYear()} Project For Good`,
   note: "Burnaby, BC · Built by students, for the city.",

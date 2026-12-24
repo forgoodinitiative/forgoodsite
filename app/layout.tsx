@@ -1,21 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { site } from "@/content/site";
+import { StructuredData } from "@/components";
+import { site, SITE_URL } from "@/content/site";
 import "./tokens.css";
 import "./components.css";
 
 export const metadata: Metadata = {
-  // Set NEXT_PUBLIC_SITE_URL to the production domain (e.g. on Vercel) so social previews resolve.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: `${site.name} — Engineering for the city`,
+  metadataBase: new URL(SITE_URL),
+  title: site.title,
   description: site.description,
+  alternates: { canonical: "/" },
+  // The preview image comes from app/opengraph-image.tsx.
   openGraph: {
-    title: site.name,
+    title: site.title,
     description: site.description,
-    images: ["/hero-vancouver-dusk.jpg"],
+    url: "/",
+    siteName: site.name,
+    locale: "en_CA",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -24,10 +29,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en-CA" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
+        <StructuredData />
       </body>
     </html>
   );

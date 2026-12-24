@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Arrow } from "./Arrow";
 import { cx, type Tone } from "./types";
 
@@ -12,8 +13,7 @@ export function ProjectCard({ tone = "harbour", title, client, service, sector, 
         <div className="pfg-device">
           <div className="pfg-device-bar"><i /><i /><i /></div>
           {image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={image} alt={imageAlt ?? ""} />
+            <Image src={image} alt={imageAlt ?? ""} width={1440} height={788} sizes="(max-width: 780px) 100vw, (max-width: 1130px) 50vw, 400px" />
           ) : (
             <div className="pfg-device-wire" aria-hidden="true">
               <b style={{ width: "40%" }} /><b style={{ width: "85%" }} /><b style={{ width: "70%" }} /><b style={{ width: "92%" }} /><b style={{ width: "60%" }} />

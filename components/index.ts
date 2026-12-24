@@ -12,4 +12,5 @@ export { TeamStrip } from "./TeamStrip";
 export { FAQ } from "./FAQ";
 export { CTABand } from "./CTABand";
 export { Footer } from "./Footer";
+export { StructuredData } from "./StructuredData";
 export type { Tone } from "./types";

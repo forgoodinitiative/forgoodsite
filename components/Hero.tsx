@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Eyebrow } from "./Eyebrow";
 
@@ -7,7 +8,7 @@ export function Hero({ title, titleMuted, lede, image, actions, facts, eyebrow, 
 }) {
   return (
     <header id="top" className="pfg-hero pfg-night">
-      {image && <div className="pfg-hero-bg" style={{ backgroundImage: `url(${image})` }} aria-hidden="true" />}
+      {image && <Image className="pfg-hero-bg" src={image} alt="" fill preload sizes="100vw" />}
       {image && <div className="pfg-hero-scrim" aria-hidden="true" />}
       <div className="pfg-hero-inner">
         {eyebrow && <Eyebrow index={eyebrowIndex}>{eyebrow}</Eyebrow>}
